@@ -1,0 +1,21 @@
+let startX = 28;
+let startY = 75;
+let shotLength = getShotLength();
+let endX = startX + shotLength;
+
+// Roll the ball horizontally one step at a time
+let x = startX;
+repeat(shotLength) {
+  x = x + 1;
+  moveTo(x, startY);
+}
+
+// If it's a successful shot, roll the ball down into the hole, then celebrate
+if (shotLength >= 58 && shotLength <= 62) {
+  let y = startY;
+  repeat(9) {
+    y = y + 1;
+    moveTo(endX, y);
+  }
+  fireFireworks();
+}
